@@ -83,8 +83,64 @@ Hangi projeyi yapacağını sana sözlü olarak söyleyeceğim — bu adımı ş
 
 ---
 
-## 4. Pull Request aç
+## 4. Pull Request (PR) aç
 
-Push ettikten sonra GitHub üzerinden bir Pull Request açarsın. Merge işlemini repo sahibi yapacaktır — sen merge'lemeye çalışma.
+Push ettikten sonra GitHub üzerinden bir **Pull Request** açacaksın. PR, "ben kendi branch'imdeki değişiklikleri `main`'e dahil etmek istiyorum, lütfen incele ve birleştir" demenin yoludur. Merge işlemini **repo sahibi** yapar — sen merge butonuna basma.
 
-> Detaylı PR adımları yakında bu README'ye eklenecek.
+### Adım adım
+
+1. **Repo'nun GitHub sayfasını aç:** https://github.com/study-works-new/AI101
+
+2. **Push ettikten hemen sonra** sayfanın üstünde sarı bir banner görmen gerekir:
+
+   > "**`<senin_branchin>` had recent pushes** — Compare & pull request"
+
+   Bu banner'daki **Compare & pull request** butonuna tıkla.
+
+   > Banner görünmüyorsa: Üstteki sekmelerden **Pull requests** → sağ üstteki **New pull request** butonuna tıkla.
+
+3. **Açılan ekranda iki seçim kutusu var:**
+
+   - **base:** `main` ← değişikliklerin gideceği branch (HEDEF)
+   - **compare:** `<senin_branch_adın>` ← değişikliklerin geldiği branch (KAYNAK)
+
+   ⚠ Bu iki kutunun **doğru sırada** olduğundan emin ol: `base: main ← compare: senin-branch`. Yanlışlıkla tersine seçersen PR boş veya yanlış görünür.
+
+4. **Title (başlık) yaz:** Kısa ve açıklayıcı olsun. Örnek:
+
+   ```
+   ayse: hesap makinesi projesi eklendi
+   ```
+
+5. **Description (açıklama) yaz:** Ne yaptığını birkaç satırla anlat. Örnek:
+
+   ```
+   katilimcilar/ayse/ altına basit bir hesap makinesi projesi ekledim.
+   Toplama, çıkarma, çarpma, bölme işlemlerini destekliyor.
+   ```
+
+6. **"Files changed" sekmesini kontrol et** (PR açmadan önce):
+   - Sadece **kendi klasöründeki** dosyaların değişmiş olması lazım.
+   - Eğer başka birinin dosyası listede görünüyorsa **PR'ı açma**, önce repo sahibine sor — büyük ihtimalle yanlış branch'ten dallanmışsındır.
+
+7. **Create pull request** butonuna tıkla. PR oluştu! 🎉
+
+### PR açıldıktan sonra ne olur?
+
+- PR sayfasında **"Conversation"** sekmesinde durumunu görürsün:
+  - 🟢 **"Able to merge"** — Çakışma yok, merge'e hazır.
+  - 🔴 **"This branch has conflicts"** — Başka biriyle aynı dosyaya dokunmuşsun, çakışma çözmek gerekiyor (repo sahibi yardım eder).
+- Repo sahibi PR'ı inceleyip merge eder.
+- Merge'den sonra GitHub sana branch'i silmeyi önerir; **Delete branch** butonuna basıp kendi branch'ini sil.
+
+### Merge sonrası lokali güncelleme
+
+Senin branch'in `main`'e merge edildikten sonra, lokal kopyanı senkronlamak için:
+
+```bash
+git switch main
+git pull origin main         # güncellenmiş main'i çek
+git branch -d <senin_branch> # lokal branch'ini sil (artık main'de var)
+```
+
+Bir sonraki çalışma için yeni bir branch açıp tekrar başlarsın.
